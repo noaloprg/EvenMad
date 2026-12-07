@@ -1,18 +1,40 @@
 # **FOOTBALL-DATA.ORG**
 
+## **Index**
+
+- [URLS](#urls)
+- [API responses](#api-responses)
+- [Teams IDs]()
+
 ## **URLS**
 
 ### **Documentation**
+
 ```http
 https://www.football-data.org/documentation/api
 ```
 
 ### **BASE URL**
+
 ```http
 https://api.football-data.org/v4
 ```
 
-## **Responses**
+### **Get team competitions**
+
+- `Scheduled` -> indicates the ones that are confirmed
+
+```http
+https://api.football-data.org/v4/teams/78/matches?status=SCHEDULED
+```
+
+### **Get All teams**
+
+```http
+https://api.football-data.org/v4/teams?limit=100
+```
+
+## **API Responses**
 
 ### **Api response for matches**
 
@@ -139,3 +161,10 @@ https://api.football-data.org/v4
 
             etc...
 ```
+
+## **Teams IDs**
+
+| Team               | ID  |
+| ------------------ | --- |
+| Atletico de madrid | 78  |
+| Real Madrid        | 86  |
