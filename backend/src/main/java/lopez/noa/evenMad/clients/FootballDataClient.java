@@ -1,7 +1,16 @@
 package lopez.noa.evenMad.clients;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.util.Map;
+
+/**
+ * Class for requests to the Football Data API
+ */
+
+@Component
 public class FootballDataClient extends BaseHttpClient {
 
     private static final String BASE_URL = "https://api.football-data.org/v4";
@@ -11,5 +20,14 @@ public class FootballDataClient extends BaseHttpClient {
         super(BASE_URL, apiToken);
     }
 
-    public void
+    // TODO cambiar excepcion
+
+    /**
+     *
+     * @param teamID the only variable in the URL that returns the matches from a team
+     * @return
+     */
+    public String getTeamMatches(int teamID) throws IOException, InterruptedException {
+        return get(new String(String.format("%s/%d/matches?status=SCHEDULED", BASE_URL, teamID)), Map.of("X-Auth-Token", getApiToken()));
+    }
 }
