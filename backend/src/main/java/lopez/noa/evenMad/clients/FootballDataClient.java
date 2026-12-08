@@ -25,9 +25,10 @@ public class FootballDataClient extends BaseHttpClient {
     /**
      *
      * @param teamID the only variable in the URL that returns the matches from a team
-     * @return
+     * @return String with the JSON content
      */
     public String getTeamMatches(int teamID) throws IOException, InterruptedException {
-        return get(new String(String.format("%s/%d/matches?status=SCHEDULED", BASE_URL, teamID)), Map.of("X-Auth-Token", getApiToken()));
+        return get(new String(String.format("%s/%d/matches?status=SCHEDULED", BASE_URL, teamID)),
+                Map.of("X-Auth-Token", getApiToken()));
     }
 }
