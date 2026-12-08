@@ -27,10 +27,10 @@ Madrid hosts matches and concerts every week, and the information is spread over
 
 Supported event categories:
 
-| Category  | Description                                    |
-| --------- | ---------------------------------------------- |
+| Category  | Description                                     |
+| --------- | ----------------------------------------------- |
 | `MATCH`   | Sport matches (competition, home and away team) |
-| `CONCERT` | Concerts (artist and tour)                     |
+| `CONCERT` | Concerts (artist and tour)                      |
 
 ## Monorepo structure
 
@@ -46,32 +46,11 @@ EvenMad/
 └── README.md           # This file
 ```
 
-| Module                                   | Description                                                | Docs                                        |
-| ---------------------------------------- | ---------------------------------------------------------- | ------------------------------------------- |
-| [`backend`](./backend)                   | REST API, MongoDB persistence and web scrappers            | [backend/README.md](./backend/README.md)    |
-| [`data_structure`](./data_structure)     | Reference JSON of the data model (design drafts)           | -                                           |
-| [`docs`](./docs)                         | Documentation about the sources the data is extracted from | [scrapping-sources.md](./docs/scrapping-sources.md) |
-
-## Project status
-
-### Done
-
-- REST API with Spring Boot, MongoDB persistence and OpenAPI/Swagger documentation.
-- Data model for `Event` and `Venue`, with polymorphic event details (`MATCH` / `CONCERT`).
-- Read endpoints: list all events and list all venues.
-- Automatic generation of titles and slugs for events and venues.
-- Development data seeder with two venues (Santiago Bernabéu and Riyadh Air Metropolitano) and sample events.
-- Scrapper base architecture (`EventScrapper` interface, `BaseScrapper`, `ScrapperClient`).
-- Scrapper for **Metropolitano matches** (men's and women's first team of Atlético de Madrid).
-
-### In progress / pending
-
-- Connecting the scrappers to the application so they run automatically (the `MetropolitanoScrapper` is not yet triggered by anything).
-- Scrapper for Metropolitano **concerts**.
-- Scrappers for other venues (e.g. Santiago Bernabéu).
-- Event images: where to get them from and where to store them.
-- Error handling and custom exceptions (several places are marked with `REMEMBER` in the code).
-- Filtering, search and pagination on the endpoints.
+| Module                               | Description                                                | Docs                                                |
+| ------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------- |
+| [`backend`](./backend)               | REST API, MongoDB persistence and web scrappers            | [backend/README.md](./backend/README.md)            |
+| [`data_structure`](./data_structure) | Reference JSON of the data model (design drafts)           | -                                                   |
+| [`docs`](./docs)                     | Documentation about the sources the data is extracted from | [scrapping-sources.md](./docs/scrapping-sources.md) |
 
 ## Data model
 
@@ -103,14 +82,16 @@ address {street, city,          venue       (venue _id, indexed)
 > [!NOTE]
 > The JSON files in [`data_structure/`](./data_structure) are early design drafts. The source of truth for the model is the code in `backend/src/main/java/lopez/noa/evenMad/documents`.
 
+
 ## Data sources (scrapping)
+REMEMBER cambiar esto
 
 All the information comes from the official websites of the venues. The URLs, the HTML containers and the format of the dates of each source are documented in [`docs/scrapping-sources.md`](./docs/scrapping-sources.md).
 
-| Venue                         | Content  | Source                                                             | Status      |
-| ----------------------------- | -------- | ------------------------------------------------------------------ | ----------- |
-| Riyadh Air Metropolitano      | Matches  | `atleticodemadrid.com` (men's and women's calendar)                | Implemented |
-| Riyadh Air Metropolitano      | Concerts | `riyadhairmetropolitano.com/programacion`                          | Documented  |
+| Venue                    | Content  | Source                                              | Status      |
+| ------------------------ | -------- | --------------------------------------------------- | ----------- |
+| Riyadh Air Metropolitano | Matches  | `atleticodemadrid.com` (men's and women's calendar) | Implemented |
+| Riyadh Air Metropolitano | Concerts | `riyadhairmetropolitano.com/programacion`           | Documented  |
 
 > [!IMPORTANT]
 > Scrappers depend on the HTML structure of third-party websites. If a website changes its layout, the scrapper will need to be updated.
@@ -143,6 +124,12 @@ Once running:
 - [ ] Add more Madrid venues.
 - [ ] Endpoints to filter events by venue, category and date range.
 - [ ] Frontend to browse the events.
+
+## Future implementations
+
+### Sources
+
+- National Football Events
 
 ## Author
 
