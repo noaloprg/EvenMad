@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.Map;
 
 /**
- * Class for requests to the Football Data API
+ * Class for requests to the Football Data API (that's the name of the API)
  */
 
 @Component

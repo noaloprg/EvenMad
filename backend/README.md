@@ -1,8 +1,10 @@
 # EvenMad - Backend
 
-REST API of [EvenMad](../README.md). It stores Madrid venues and their events (matches and concerts) in MongoDB, exposes them through documented endpoints, and includes the scrappers that obtain the events from the venues' official websites.
+REST API of [EvenMad](../README.md). It stores Madrid venues and their events (matches and concerts) in MongoDB, exposes them through documented endpoints in Swagger UI.
 
 ## Index
+
+REMEMBER revisar
 
 - [Tech stack and project structure](#tech-stack-and-project-structure)
   - [Tech stack](#tech-stack)
@@ -20,14 +22,15 @@ REST API of [EvenMad](../README.md). It stores Madrid venues and their events (m
   - [Endpoints](#endpoints)
   - [Response format](#response-format)
 - [Data model](#data-model)
-- [Scrappers](#scrappers)
+- [Scrapers](#scrapers)
 - [Data seeder](#data-seeder)
 - [Tests](#tests)
-- [Known limitations](#known-limitations)
 
 ## Tech stack and project structure
 
 ### **Tech stack**
+
+FINISHED
 
 - Java 17
 - Spring Boot 4.1.1 (built with Gradle Kotlin DSL)
@@ -38,7 +41,7 @@ REST API of [EvenMad](../README.md). It stores Madrid venues and their events (m
 - Spring Boot DevTools
 - SpringDoc OpenAPI (Swagger UI)
 - Spring Dotenv (loads the `.env` file in development)
-- jsoup (HTML scrapping)
+- jsoup (HTML scraping)
 - JUnit 5
 
 ### **Project structure**
@@ -53,19 +56,20 @@ backend/
     ├── main/
     │   ├── java/lopez/noa/evenMad/
     │   │   ├── EvenMadApplication.java
+    │   │   ├── clients/              # Clients for HTTP connections
     │   │   ├── configurations/       # OpenAPI config and development data seeder
     │   │   ├── constants/            # Application constants (venue names, date patterns)
     │   │   ├── controllers/          # REST controllers
     │   │   ├── services/             # Business logic
     │   │   ├── repositories/         # Spring Data MongoDB repositories
-    │   │   ├── documents/            # MongoDB documents (Event, Venue, Category)
-    │   │   │   └── subdocuments/     # Address, Details, MatchDetails, ConcertDetails
-    │   │   ├── DTO/
-    │   │   │   ├── creation/         # CreateEventDTO, CreateVenueDTO
-    │   │   │   └── response/         # ResponseEventDTO, ResponseVenueDTO, ApiResponseDTO
+    │   │   ├── documents/            # MongoDB documents (Event, Venue, Category) -> entities
+    │   │   │   └── subdocuments/     # Address, Details, MatchDetails, ConcertDetails -> composition classes
+    │   │   ├── dto/
+    │   │   │   ├── creation/         # DTOs for creation of classes
+    │   │   │   └── response/         # DTOs for the app API responses
     │   │   ├── mappers/              # Document <-> DTO conversion
-    │   │   ├── scrappers/            # Web scrappers (one per source)
-    │   │   └── utils/                # DataHelper, SlugHelper, ScrapperClient, MessagesHelper
+    │   │   ├── scrapers/            # Web scrapers (one per source)
+    │   │   └── utils/                # Helpers for transforming general data
     │   └── resources/
     │       ├── application.properties
     │       ├── application-dev.properties
@@ -76,6 +80,8 @@ backend/
 
 ### **Architecture**
 
+TODO change
+
 The application follows a layered architecture:
 
 ```text
@@ -83,17 +89,19 @@ Controller  ->  Service  ->  Repository  ->  MongoDB
      \            |
       \-> DTO <-> Mapper <-> Document
 
-Scrapper (jsoup) -> Service -> Repository -> MongoDB
+Scraper (jsoup) -> Service -> Repository -> MongoDB
 ```
 
 - **Controllers** only receive the request and wrap the result in an `ApiResponseDTO`.
 - **Services** hold the logic and use constructor injection.
 - **Mappers** convert between documents and DTOs. Event titles and slugs are generated here.
-- **Scrappers** read the external websites and create events through the services.
+- **Scrapers** read the external websites and create events through the services.
 
 ## Run application on local
 
 ### **Previous requirements**
+
+TODO meter los pasos previos a las APIs que se usen
 
 - **JDK 17** (the Gradle toolchain is configured for Java 17).
 - **MongoDB**: a local instance or a cloud database such as MongoDB Atlas, and its connection string.
@@ -128,7 +136,6 @@ Scrapper (jsoup) -> Service -> Repository -> MongoDB
    ```
 
 4. Check that it works:
-
    - API: `http://localhost:8080/api/events/getAll`
    - Swagger UI: `http://localhost:8080/api/swagger-ui/index.html`
    - Health: `http://localhost:8080/api/actuator/health`
@@ -155,19 +162,13 @@ The app uses `application.properties` for its configuration along with an `.env`
 
 ### **Environment variables (.env)**
 
-| Key                | Description                                                  |
-| ------------------ | ------------------------------------------------------------ |
+TODO actualizar cuando termine
+
+| Key                | Description                                                             |
+| ------------------ | ----------------------------------------------------------------------- |
 | `MONGODB_URI`      | MongoDB connection string, including the password and the database name |
-| `MONGODB_USERNAME` | MongoDB user name                                            |
-| `MONGODB_PASSWORD` | MongoDB user password                                        |
-
-Example:
-
-```env
-MONGODB_USERNAME=my_user
-MONGODB_PASSWORD=my_password
-MONGODB_URI=mongodb+srv://my_user:my_password@cluster0.example.mongodb.net/evenmad
-```
+| `MONGODB_USERNAME` | MongoDB user name                                                       |
+| `MONGODB_PASSWORD` | MongoDB user password                                                   |
 
 > [!IMPORTANT]
 > `.env` is ignored by Git. Never commit it.
@@ -175,23 +176,25 @@ MONGODB_URI=mongodb+srv://my_user:my_password@cluster0.example.mongodb.net/evenm
 
 ### **Application.properties**
 
-| Property                                     | Value                         | Description                                                    |
-| -------------------------------------------- | ----------------------------- | -------------------------------------------------------------- |
-| `spring.application.name`                    | `evenMad`                     | Application name                                               |
-| `server.port`                                | `8080`                        | Server port                                                    |
-| `server.servlet.context-path`                | `/api`                        | All endpoints are served under `/api`                          |
-| `spring.mongodb.uri`                         | `${MONGODB_URI}`              | MongoDB connection string                                      |
-| `spring.mongodb.field-naming-strategy`       | `SnakeCaseFieldNamingStrategy`| Field names are stored in snake_case in MongoDB                |
-| `spring.data.web.pageable.default-page-size` | `20`                          | Default page size                                              |
-| `spring.data.web.pageable.max-page-size`     | `100`                         | Maximum page size                                              |
-| `spring.jackson.mapper.accept-case-insensitive-enums` | `true`               | Enums are accepted ignoring upper/lower case                   |
+REMEMBER revisar cuando termine
+
+| Property                                              | Value                          | Description                                     |
+| ----------------------------------------------------- | ------------------------------ | ----------------------------------------------- |
+| `spring.application.name`                             | `evenMad`                      | Application name                                |
+| `server.port`                                         | `8080`                         | Server port                                     |
+| `server.servlet.context-path`                         | `/api`                         | All endpoints are served under `/api`           |
+| `spring.mongodb.uri`                                  | `${MONGODB_URI}`               | MongoDB connection string                       |
+| `spring.mongodb.field-naming-strategy`                | `SnakeCaseFieldNamingStrategy` | Field names are stored in snake_case in MongoDB |
+| `spring.data.web.pageable.default-page-size`          | `20`                           | Default page size                               |
+| `spring.data.web.pageable.max-page-size`              | `100`                          | Maximum page size                               |
+| `spring.jackson.mapper.accept-case-insensitive-enums` | `true`                         | Enums are accepted ignoring upper/lower case    |
 
 ### **Profiles**
 
-| Profile | File                          | Index creation | Logs                                     |
-| ------- | ----------------------------- | -------------- | ---------------------------------------- |
-| `dev`   | `application-dev.properties`  | Automatic      | `DEBUG` (MongoTemplate and Spring Web)   |
-| `prod`  | `application-prod.properties` | Not automatic  | `ERROR` only                             |
+| Profile | File                          | Index creation | Logs                                   |
+| ------- | ----------------------------- | -------------- | -------------------------------------- |
+| `dev`   | `application-dev.properties`  | Automatic      | `DEBUG` (MongoTemplate and Spring Web) |
+| `prod`  | `application-prod.properties` | Not automatic  | `ERROR` only                           |
 
 No profile is active by default. To activate one:
 
@@ -205,21 +208,25 @@ Base URL: `http://localhost:8080/api`
 
 ### **Documentation (Swagger)**
 
-| Resource      | URL                                              |
-| ------------- | ------------------------------------------------ |
-| Swagger UI    | `http://localhost:8080/api/swagger-ui/index.html` |
-| OpenAPI JSON  | `http://localhost:8080/api/v3/api-docs`           |
+| Resource     | URL                                               |
+| ------------ | ------------------------------------------------- |
+| Swagger UI   | `http://localhost:8080/api/swagger-ui/index.html` |
+| OpenAPI JSON | `http://localhost:8080/api/v3/api-docs`           |
 
 ### **Endpoints**
 
-| Method | Path               | Description                                    |
-| ------ | ------------------ | ---------------------------------------------- |
-| `GET`  | `/events/getAll`   | Returns all events, each one with its venue ID |
-| `GET`  | `/venues/getAll`   | Returns all venues                             |
+| Method | Path             | Description                                    |
+| ------ | ---------------- | ---------------------------------------------- |
+| `GET`  | `/events/getAll` | Returns all events, each one with its venue ID |
+| `GET`  | `/venues/getAll` | Returns all venues                             |
 
 ### **Response format**
 
+TODO cambiar
+
 Every response is wrapped in the same structure:
+
+#### **Matches**
 
 ```json
 {
@@ -252,55 +259,57 @@ Every response is wrapped in the same structure:
 
 ### **Event** (collection `events`)
 
-| Field       | Type            | Notes                                                       |
-| ----------- | --------------- | ----------------------------------------------------------- |
-| `id`        | `String`        | Mongo `_id`                                                 |
-| `title`     | `String`        | Generated from `details`. Text index                        |
-| `slug`      | `String`        | Generated from the title. Unique index                      |
-| `startTime` | `LocalDateTime` | Indexed (descending)                                        |
-| `endTime`   | `LocalDateTime` |                                                             |
-| `imageUrl`  | `String`        |                                                             |
-| `venue`     | `String`        | ID of the venue it references. Indexed                      |
-| `details`   | `Details`       | Polymorphic, depends on the category                        |
+| Field       | Type            | Notes                                  |
+| ----------- | --------------- | -------------------------------------- |
+| `id`        | `String`        | Mongo `_id`                            |
+| `title`     | `String`        | Generated from `details`. Text index   |
+| `slug`      | `String`        | Generated from the title. Unique index |
+| `startTime` | `LocalDateTime` | Indexed (descending)                   |
+| `endTime`   | `LocalDateTime` |                                        |
+| `imageUrl`  | `String`        |                                        |
+| `venue`     | `String`        | ID of the venue it references. Indexed |
+| `details`   | `Details`       | Polymorphic, depends on the category   |
 
 ### **Details** (polymorphic)
 
 The `type` property decides which subclass is used. Each subclass builds the event title.
 
-| `type`    | Class            | Fields                                | Generated title                   |
-| --------- | ---------------- | ------------------------------------- | --------------------------------- |
-| `MATCH`   | `MatchDetails`   | `competition`, `homeTeam`, `awayTeam` | `Home vs Away`                    |
-| `CONCERT` | `ConcertDetails` | `artist`, `tour`                      | `Artist - Tour`                   |
+| `type`    | Class            | Fields                                | Generated title |
+| --------- | ---------------- | ------------------------------------- | --------------- |
+| `MATCH`   | `MatchDetails`   | `competition`, `homeTeam`, `awayTeam` | `Home vs Away`  |
+| `CONCERT` | `ConcertDetails` | `artist`, `tour`                      | `Artist - Tour` |
 
 ### **Venue** (collection `venues`)
 
-| Field             | Type            | Notes                                         |
-| ----------------- | --------------- | --------------------------------------------- |
-| `id`              | `String`        | Mongo `_id`                                   |
-| `name`            | `String`        | Text index                                    |
-| `slug`            | `String`        | Unique index                                  |
-| `capacity`        | `int`           |                                               |
-| `affectedStreets` | `List<String>`  | Streets affected when the venue hosts an event |
-| `location`        | `GeoJsonPoint`  | `2dsphere` index                              |
-| `address`         | `Address`       | `street`, `city`, `postalCode`, `number`      |
+| Field             | Type           | Notes                                          |
+| ----------------- | -------------- | ---------------------------------------------- |
+| `id`              | `String`       | Mongo `_id`                                    |
+| `name`            | `String`       | Text index                                     |
+| `slug`            | `String`       | Unique index                                   |
+| `capacity`        | `int`          |                                                |
+| `affectedStreets` | `List<String>` | Streets affected when the venue hosts an event |
+| `location`        | `GeoJsonPoint` | `2dsphere` index                               |
+| `address`         | `Address`      | `street`, `city`, `postalCode`, `number`       |
 
 Venues registered by the seeder: **Estadio Santiago Bernabéu** and **Riyadh Air Metropolitano**.
 
-## Scrappers
+## Scrapers
 
-Scrappers use [jsoup](https://jsoup.org/) to read the venues' websites. The URLs, the HTML containers and the date formats are documented in [`../docs/scrapping-sources.md`](../docs/scrapping-sources.md).
+Scrapers use [jsoup](https://jsoup.org/) to read the venues' websites. The URLs, the HTML containers and the date formats are documented in [`../docs/scraping-sources.md`](../docs/scraping-sources.md).
 
-| Class                  | Role                                                                                      |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| `EventScrapper`        | Interface that every scrapper implements                                                  |
-| `BaseScrapper`         | Abstract class with shared logic (e.g. checking that the event belongs to the expected venue) |
-| `MetropolitanoScrapper`| Reads men's and women's matches of Atlético de Madrid and keeps those played at the Metropolitano |
-| `ScrapperClient` (utils)| Centralizes the HTTP connection (user agent, timeout)                                    |
+| Class                   | Role                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------- |
+| `EventScraper`          | Interface that every scraper implements                                                           |
+| `BaseScraper`           | Abstract class with shared logic (e.g. checking that the event belongs to the expected venue)     |
+| `MetropolitanoScraper`  | Reads men's and women's matches of Atlético de Madrid and keeps those played at the Metropolitano |
+| `ScraperClient` (utils) | Centralizes the HTTP connection (user agent, timeout)                                             |
 
 > [!NOTE]
-> `MetropolitanoScrapper.manageMatchDocuments()` already extracts matches and saves them, but nothing triggers it yet, and concert scrapping is not implemented.
+> `MetropolitanoScraper.manageMatchDocuments()` already extracts matches and saves them, but nothing triggers it yet, and concert scraping is not implemented.
 
 ## Data seeder
+
+FINISHED
 
 `DataSeederConfig` is a `CommandLineRunner` that runs on every startup. It:
 
@@ -318,10 +327,3 @@ Scrappers use [jsoup](https://jsoup.org/) to read the venues' websites. The URLs
 ```
 
 There is currently a single context-load test (`EvenMadApplicationTests`), so it needs a reachable MongoDB and a valid `MONGODB_URI`.
-
-## Known limitations
-
-- Only read endpoints (`GET`) are exposed; events and venues are created through the seeder or the scrappers.
-- Scrappers are not scheduled or connected to the application yet.
-- No filtering, search or pagination on the endpoints yet (page size properties are already configured).
-- Error handling is still basic (generic exceptions marked with `REMEMBER` in the code).
