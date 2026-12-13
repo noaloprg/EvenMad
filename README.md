@@ -40,8 +40,7 @@ EvenMad/
 ├── data_structure/     # Draft JSON examples of the documents stored in MongoDB
 │   ├── events/         #   concert.json, match.json
 │   └── venues/         #   metropolitano.json
-├── docs/
-│   └── scrapping-sources.md   # Source URLs and HTML structure used by each scrapper
+├── docs/               #   documentation of some of the sources used to obtain data
 ├── .vscode/            # Recommended editor extensions
 └── README.md           # This file
 ```
@@ -82,8 +81,8 @@ address {street, city,          venue       (venue _id, indexed)
 > [!NOTE]
 > The JSON files in [`data_structure/`](./data_structure) are early design drafts. The source of truth for the model is the code in `backend/src/main/java/lopez/noa/evenMad/documents`.
 
-
 ## Data sources (scrapping)
+
 REMEMBER cambiar esto
 
 All the information comes from the official websites of the venues. The URLs, the HTML containers and the format of the dates of each source are documented in [`docs/scrapping-sources.md`](./docs/scrapping-sources.md).
@@ -117,15 +116,10 @@ Once running:
 - API base URL: `http://localhost:8080/api`
 - Swagger UI: `http://localhost:8080/api/swagger-ui/index.html`
 
-## Roadmap
-
-- [ ] Run scrappers automatically (scheduled) and avoid duplicated events.
-- [ ] Concerts scrapper for the Metropolitano.
-- [ ] Add more Madrid venues.
-- [ ] Endpoints to filter events by venue, category and date range.
-- [ ] Frontend to browse the events.
-
 ## Future implementations
+
+- National matches
+- Other events
 
 ### Sources
 
