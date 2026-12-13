@@ -47,119 +47,84 @@ https://api.football-data.org/v4/teams?limit=100
 
 ```json
 {
-    "head2head": {
-        "numberOfMatches": 1,
-        "totalGoals": 4,
-        "homeTeam": {
-            "wins": 1,
-            "draws": 0,
-            "losses": 0
+  "filters": {
+    "competitions": "PD,CL",
+    "permission": "TIER_ONE",
+    "status": ["SCHEDULED"],
+    "limit": 1
+  },
+  "resultSet": {
+    "count": 1,
+    "competitions": "CL",
+    "first": "2026-12-09",
+    "last": "2026-12-09",
+    "played": 0,
+    "wins": 0,
+    "draws": 1,
+    "losses": 0
+  },
+  "matches": [
+    {
+      "area": {
+        "id": 2077,
+        "name": "Europe",
+        "code": "EUR",
+        "flag": "https://crests.football-data.org/EUR.svg"
+      },
+      "competition": {
+        "id": 2001,
+        "name": "UEFA Champions League",
+        "code": "CL",
+        "type": "CUP",
+        "emblem": "https://crests.football-data.org/CL.png"
+      },
+      "season": {
+        "id": 2557,
+        "startDate": "2026-09-08",
+        "endDate": "2027-01-27",
+        "currentMatchday": 6,
+        "winner": null
+      },
+      "id": 575290,
+      "utcDate": "2026-12-09T20:00:00Z",
+      "status": "TIMED",
+      "matchday": 6,
+      "stage": "LEAGUE_STAGE",
+      "group": null,
+      "lastUpdated": "2026-12-08T15:20:32Z",
+      "homeTeam": {
+        "id": 674,
+        "name": "PSV",
+        "shortName": "PSV",
+        "tla": "PSV",
+        "crest": "https://crests.football-data.org/674.png"
+      },
+      "awayTeam": {
+        "id": 78,
+        "name": "Club Atlético de Madrid",
+        "shortName": "Atleti",
+        "tla": "ATL",
+        "crest": "https://crests.football-data.org/78.png"
+      },
+      "score": {
+        "winner": null,
+        "duration": "REGULAR",
+        "fullTime": {
+          "home": null,
+          "away": null
         },
-        "awayTeam": {
-            "wins": 0,
-            "draws": 0,
-            "losses": 1
+        "halfTime": {
+          "home": null,
+          "away": null
         }
-    },
-    "match": {
-        "id": 200282,
-        "competition": {
-            "id": 2001,
-            "name": "UEFA Champions League"
-        },
-        "season": {
-            "id": 2,
-            "startDate": "2017-06-27",
-            "endDate": "2018-05-26",
-            "currentMatchday": 6,
-            "availableStages": [
-                "1ST_QUALIFYING_ROUND",
-                "2ND_QUALIFYING_ROUND",
-                "3RD_QUALIFYING_ROUND",
-                "PLAY_OFF_ROUND",
-                "GROUP_STAGE",
-                "ROUND_OF_16",
-                "QUARTER_FINALS",
-                "SEMI_FINALS",
-                "FINAL"
-            ]
-        },
-        "utcDate": "2018-05-26T18:45:00Z",
-        "status": "FINISHED",
-        "minute": null,
-        "attendance": 61561,
-        "venue": "NSK Olimpijs'kyj",
-        "matchday": null,
-        "stage": "FINAL",
-        "group": "Final",
-        "lastUpdated": "2018-06-22T10:00:12Z",
-        "homeTeam": {
-            "id": 86,
-            "name": "Real Madrid CF",
-            "coach": {
-                "id": 79,
-                "name": "Zinedine Zidane",
-                "countryOfBirth": null,
-                "nationality": null
-            },
-            "captain": {
-                "id": 3192,
-                "name": "Sergio Ramos",
-                "shirtNumber": 4
-            },
-            "lineup": [
-                {
-                    "id": 43,
-                    "name": "Luka Modrić",
-                    "position": "Midfielder",
-                    "shirtNumber": 10
-                },
-                {
-                    "id": 44,
-                    "name": "Cristiano Ronaldo",
-                    "position": "Attacker",
-                    "shirtNumber": 7
-                }
-            ],
-            "bench": [
-                {
-                    "id": 3876,
-                    "name": "Gareth Bale",
-                    "position": "Midfielder",
-                    "shirtNumber": 11
-                },
-                {
-                    "id": 45,
-                    "name": "Lucas Vázquez",
-                    "position": "Midfielder",
-                    "shirtNumber": 17
-                }
-            ]
-        },
-        "awayTeam": {
-            "id": 64,
-            "name": "Liverpool FC",
-            "coach": {
-                "id": 9344,
-                "name": "Jürgen Klopp",
-                "countryOfBirth": "Germany",
-                "nationality": "Germany"
-            },
-            "captain": {
-                "id": 3320,
-                "name": "Jordan Henderson",
-                "shirtNumber": 14
-            },
-            "lineup": [
-                {
-                    "id": 7861,
-                    "name": "James Milner",
-                    "position": "Defender",
-                    "shirtNumber": 7
-                }
-            ],
-
-            etc...
+      },
+      "odds": {
+        "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+      },
+      "referees": []
+    }
+  ]
+}
 ```
 
 ## **Teams IDs**
