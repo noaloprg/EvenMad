@@ -1,26 +1,35 @@
 package lopez.noa.evenMad.services;
 
 import lopez.noa.evenMad.clients.ApiFootballDataClient;
+import lopez.noa.evenMad.documents.subdocuments.MatchDetails;
+import lopez.noa.evenMad.dto.creation.CreateEventDTO;
+import lopez.noa.evenMad.utils.DataHelper;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
+import java.math.MathContext;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 @Service
 public class ApiFootballDataService {
 
 
     private final ApiFootballDataClient apiClient;
+    private final EventService eventService;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public ApiFootballDataService(ApiFootballDataClient apiClient) {
+    public ApiFootballDataService(ApiFootballDataClient apiClient, EventService eventService) {
         this.apiClient = apiClient;
+        this.eventService = eventService;
     }
 
     // REMEMBER CAMBIAR EXCEPCIONES
-    private void cleanFootballData(int teamID) throws IOException, InterruptedException {
+    private void cleanFootballData(int teamID, String venueId) throws IOException, InterruptedException {
         // Result of API request (the body of HttpResponse)
         String jsonApiMatches = apiClient.getTeamMatches(teamID);
 
@@ -52,12 +61,41 @@ public class ApiFootballDataService {
             String competition = match.path("competition").path("name").asString();
 
             // date of match in format UTC -> yyyy-MM-hh:mm:ss
-            String utcDate = match.path("utcDate").asString();
+            String inputDate = match.path("utcDate").asString();
 
-            // TODO parse String date into LocalDateTime
-            // TODO use service to save it
+            // if there is anything null or blank skips to the next match
+            if (checkRequiredFields(List.of(homeTeamName, awayTeam, competition, inputDate))) continue;
+
+            Instant utcDate = DataHelper.fromStringToSpainInstant(inputDate);
+
+            // TODO ver donde meter tema de que si la fecha es anterior a X no me los guarde otra vez
+
+            // creates the event and saves it in the DB
+            eventService.createNewEvent(new CreateEventDTO(
+                    utcDate,
+                    utcDate.plus(90, ChronoUnit.MINUTES),
+                    // TODO ver que hago con fotos
+                    null,
+                    venueId,
+                    new MatchDetails(
+                            competition,
+                            homeTeamName,
+                            awayTeam
+                    )
+            ));
+
         }
 
+    }
+
+    /**
+     * Checks if fields that hacve to be not null are filled
+     *
+     * @param fields
+     * @return
+     */
+    private boolean checkRequiredFields(List<String> fields) {
+        return fields.stream().noneMatch(f -> f.isBlank());
     }
 
     // checks if root json is not empty or null
