@@ -1,9 +1,6 @@
 package lopez.noa.evenMad.services;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.io.JsonEOFException;
-import io.swagger.v3.core.util.Json;
-import lopez.noa.evenMad.clients.FootballDataClient;
+import lopez.noa.evenMad.clients.ApiFootballDataClient;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -11,14 +8,14 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 
 @Service
-public class FootballDataService {
+public class ApiFootballDataService {
 
 
-    private final FootballDataClient apiClient;
+    private final ApiFootballDataClient apiClient;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public FootballDataService(FootballDataClient apiClient) {
+    public ApiFootballDataService(ApiFootballDataClient apiClient) {
         this.apiClient = apiClient;
     }
 

@@ -11,12 +11,12 @@ import java.util.Map;
  */
 
 @Component
-public class FootballDataClient extends BaseHttpClient {
+public class ApiFootballDataClient extends BaseHttpClient {
 
     private static final String BASE_URL = "https://api.football-data.org/v4";
 
     // Gets API Key from .env and injects it through @Value
-    public FootballDataClient(@Value("${FOOTBALL_DATA_API_KEY}") String apiToken) {
+    public ApiFootballDataClient(@Value("${FOOTBALL_DATA_API_KEY}") String apiToken) {
         super(BASE_URL, apiToken);
     }
 
