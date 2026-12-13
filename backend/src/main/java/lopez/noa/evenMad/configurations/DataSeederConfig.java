@@ -19,6 +19,9 @@ import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Class that seeds the DB with the app venues
+ */
 @Configuration
 public class DataSeederConfig {
 
