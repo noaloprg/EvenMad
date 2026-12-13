@@ -1,6 +1,6 @@
-package lopez.noa.evenMad.scrappers;
+package lopez.noa.evenMad.scrapers;
 
-import lopez.noa.evenMad.DTO.creation.CreateEventDTO;
+import lopez.noa.evenMad.dto.creation.CreateEventDTO;
 import lopez.noa.evenMad.constants.AppConstants;
 import lopez.noa.evenMad.documents.Event;
 import lopez.noa.evenMad.documents.Venue;
@@ -8,16 +8,13 @@ import lopez.noa.evenMad.documents.subdocuments.MatchDetails;
 import lopez.noa.evenMad.services.EventService;
 import lopez.noa.evenMad.services.VenueService;
 import lopez.noa.evenMad.utils.DataHelper;
-import lopez.noa.evenMad.utils.ScrapperClient;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -61,8 +58,8 @@ public class MetropolitanoScrapper extends BaseScrapper implements EventScrapper
         // REMEMBER gestionar la excepcion, mirar si se personaliza
         try {
             // documents for matches
-            Document femaleMathcesDoc = ScrapperClient.basicConnection(FEM_TEAM);
-            Document maleMatchesDoc = ScrapperClient.basicConnection(MASC_TEAM);
+            Document femaleMathcesDoc = ScraperClient.basicConnection(FEM_TEAM);
+            Document maleMatchesDoc = ScraperClient.basicConnection(MASC_TEAM);
 
             // label of each element in the list of matches
             Elements femaleMatches = femaleMathcesDoc.select(mainSearch);
