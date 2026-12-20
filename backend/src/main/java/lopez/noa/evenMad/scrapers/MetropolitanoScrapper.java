@@ -12,6 +12,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
+import javax.xml.crypto.Data;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -107,8 +108,8 @@ public class MetropolitanoScrapper extends BaseScrapper implements EventScrapper
                     String idVenue = getVenueId(venueScr);
 
                     CreateEventDTO dto = new CreateEventDTO(
-                            timeMatch,
-                            timeMatch.plusMinutes(120),
+                            DataHelper.fromStringToSpainInstant(timeMatch.toString()),
+                            DataHelper.fromStringToSpainInstant(timeMatch.plusMinutes(120).toString()),
                             //REMEMBER mirar tema imagenes de donde sacarlas y donde alamcenarlas
                             "",
                             idVenue,
