@@ -7,6 +7,7 @@ import java.util.List;
 
 public record CreateVenueDTO(
         String name,
+        String alias,
         int capacity,
         List<String> affectedAreas,
         GeoJsonPoint location,

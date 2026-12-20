@@ -152,6 +152,7 @@ public class DataSeederConfig {
         Venue venue1 = service.createNewVenue(
                 new CreateVenueDTO(
                         AppConstants.ESTADIO_BERNABEU,
+                        "Bernabeú",
                         83186,
                         List.of("Avenida de Concha Espina", "Paseo de la Castellana",
                                 "Calle de Rafael Salgado", "Calle del Profesor Waksman", "Calle del Padre Damián"),
@@ -163,6 +164,7 @@ public class DataSeederConfig {
         Venue venue2 = service.createNewVenue(
                 new CreateVenueDTO(
                         AppConstants.ESTADIO_METROPOLITANO,
+                        "metropolitano",
                         70813,
                         List.of("Avenida de Arcentales", "Avenida de Luis Aragonés",
                                 "Avenida de Canillejas a Vicálvaro", "Calle de Estocolmo", "M-40"),

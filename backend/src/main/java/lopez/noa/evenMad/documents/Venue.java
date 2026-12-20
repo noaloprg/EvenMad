@@ -25,6 +25,9 @@ public class Venue {
     @Indexed(unique = true)
     private String slug;
 
+    @Indexed(unique = true)
+    private String alias;
+
     private int capacity;
 
     // List of street names
@@ -38,7 +41,7 @@ public class Venue {
     public Venue() {
     }
 
-    public Venue(String id, String name, String slug, int capacity, List<String> affectedStreets, GeoJsonPoint location, Address address) {
+    public Venue(String id, String name, String slug, int capacity, List<String> affectedStreets, GeoJsonPoint location, Address address, String alias) {
         this.id = id;
         this.name = name;
         this.slug = slug;
@@ -46,6 +49,7 @@ public class Venue {
         this.affectedStreets = affectedStreets;
         this.location = location;
         this.address = address;
+        this.alias = alias;
     }
 
     public String getId() {
@@ -103,4 +107,13 @@ public class Venue {
     public void setAddress(Address address) {
         this.address = address;
     }
+
+    public String getAlias() {
+        return alias;
+    }
+
+    public void setAlias(String alias) {
+        this.alias = alias;
+    }
+
 }

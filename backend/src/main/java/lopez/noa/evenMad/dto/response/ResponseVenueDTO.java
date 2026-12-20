@@ -8,6 +8,7 @@ import java.util.List;
 public record ResponseVenueDTO(
         String id,
         String name,
+        String alias,
         String slug,
         int capacity,
         List<String> affectedStreets,

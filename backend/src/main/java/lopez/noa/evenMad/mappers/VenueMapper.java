@@ -10,7 +10,7 @@ public class VenueMapper {
     // Tranforms Venue into the Response DTO
     public static ResponseVenueDTO toResponseDTO(Venue venue) {
         return new ResponseVenueDTO(
-                venue.getId(), venue.getName(), venue.getSlug(), venue.getCapacity(),
+                venue.getId(), venue.getName(), venue.getAlias(), venue.getSlug(), venue.getCapacity(),
                 venue.getAffectedStreets(), venue.getLocation(), getAddressResponseDTO(venue.getAddress()));
 
     }
@@ -20,6 +20,7 @@ public class VenueMapper {
         Venue venue = new Venue();
 
         venue.setName(dto.name());
+        venue.setAlias(dto.alias());
         venue.setSlug(SlugHelper.toSlug(dto.name()));
         venue.setCapacity(dto.capacity());
         venue.setLocation(dto.location());
