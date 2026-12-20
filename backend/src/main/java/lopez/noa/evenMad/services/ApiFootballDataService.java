@@ -29,7 +29,7 @@ public class ApiFootballDataService {
     }
 
     // REMEMBER CAMBIAR EXCEPCIONES
-    private void cleanFootballData(int teamID, String venueId) throws IOException, InterruptedException {
+    private void ingestTeamMatches(int teamID, String venueId) throws IOException, InterruptedException {
         // Result of API request (the body of HttpResponse)
         String jsonApiMatches = apiClient.getTeamMatches(teamID);
 
@@ -39,14 +39,22 @@ public class ApiFootballDataService {
         // full Json from request
         JsonNode root = objectMapper.readTree(jsonApiMatches);
 
-        JsonNode matches = objectMapper.readTree("matches");
+        JsonNode matches = root.path("matches");
 
         // checks if its an array and if is not empty
         if (!matches.isArray() || matches.isEmpty()) return;
 
         for (JsonNode match : matches) {
 
-            // Teams
+            // date of match in format UTC -> yyyy-MM-hh:mm:ss
+            String inputDate = match.path("utcDate").asString();
+            Instant utcDate = DataHelper.fromStringToSpainInstant(inputDate);
+
+            // it the date is from a past day we don't want it
+            if (utcDate.isBefore(Instant.now())) continue;
+
+
+            // TEAMS
             JsonNode homeTeamNode = match.path("homeTeam");
 
             int homeTeamID = homeTeamNode.path("id").asInt();
@@ -60,13 +68,9 @@ public class ApiFootballDataService {
             // name of competition
             String competition = match.path("competition").path("name").asString();
 
-            // date of match in format UTC -> yyyy-MM-hh:mm:ss
-            String inputDate = match.path("utcDate").asString();
-
             // if there is anything null or blank skips to the next match
             if (checkRequiredFields(List.of(homeTeamName, awayTeam, competition, inputDate))) continue;
 
-            Instant utcDate = DataHelper.fromStringToSpainInstant(inputDate);
 
             // TODO ver donde meter tema de que si la fecha es anterior a X no me los guarde otra vez
 
@@ -83,9 +87,7 @@ public class ApiFootballDataService {
                             awayTeam
                     )
             ));
-
         }
-
     }
 
     /**
