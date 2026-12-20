@@ -20,21 +20,37 @@ public class ApiFootballDataService {
 
     private final ApiFootballDataClient apiClient;
     private final EventService eventService;
+    private final VenueService venueService;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public ApiFootballDataService(ApiFootballDataClient apiClient, EventService eventService) {
+    public ApiFootballDataService(ApiFootballDataClient apiClient, EventService eventService, VenueService venueService) {
         this.apiClient = apiClient;
         this.eventService = eventService;
+        this.venueService = venueService;
+    }
+
+    public void syncMatches() {
+        // ingestTeamMatches(78, );
     }
 
     // REMEMBER CAMBIAR EXCEPCIONES
-    private void ingestTeamMatches(int teamID, String venueId) throws IOException, InterruptedException {
+    private void ingestTeamMatches(int teamID) throws IOException, InterruptedException {
         // Result of API request (the body of HttpResponse)
         String jsonApiMatches = apiClient.getTeamMatches(teamID);
 
 
-        if (isValidRoot(jsonApiMatches)) return;
+    }
+
+    /**
+     *
+     * @param teamID         team id indicated in superior method
+     * @param venueId        venue id that comes from venueService depending on the name
+     * @param jsonApiMatches root json string
+     */
+    private void cleanRequestJsonMatches(int teamID, String venueId, String jsonApiMatches) {
+
+        if (!isValidRoot(jsonApiMatches)) return;
 
         // full Json from request
         JsonNode root = objectMapper.readTree(jsonApiMatches);
@@ -45,22 +61,13 @@ public class ApiFootballDataService {
         if (!matches.isArray() || matches.isEmpty()) return;
 
         for (JsonNode match : matches) {
-
-            // date of match in format UTC -> yyyy-MM-hh:mm:ss
-            String inputDate = match.path("utcDate").asString();
-            Instant utcDate = DataHelper.fromStringToSpainInstant(inputDate);
-
-            // it the date is from a past day we don't want it
-            if (utcDate.isBefore(Instant.now())) continue;
-
-
             // TEAMS
             JsonNode homeTeamNode = match.path("homeTeam");
 
             int homeTeamID = homeTeamNode.path("id").asInt();
 
             // if it's not homeTeam the one we are looking for we don't want it
-            if (isHomeTeam(teamID, homeTeamID)) continue;
+            if (!isHomeTeam(teamID, homeTeamID)) continue;
 
             String homeTeamName = homeTeamNode.path("name").asString();
             String awayTeam = match.path("awayTeam").path("name").asString();
@@ -68,11 +75,17 @@ public class ApiFootballDataService {
             // name of competition
             String competition = match.path("competition").path("name").asString();
 
+            // date of match in format UTC -> yyyy-MM-hh:mm:ss
+            String inputDate = match.path("utcDate").asString();
+
+
             // if there is anything null or blank skips to the next match
-            if (checkRequiredFields(List.of(homeTeamName, awayTeam, competition, inputDate))) continue;
+            if (!checkRequiredFields(List.of(homeTeamName, awayTeam, competition, inputDate))) continue;
 
 
-            // TODO ver donde meter tema de que si la fecha es anterior a X no me los guarde otra vez
+            Instant utcDate = DataHelper.fromStringToSpainInstant(inputDate);
+            // it the date is from a past day we don't want it
+            if (utcDate.isBefore(Instant.now())) continue;
 
             // creates the event and saves it in the DB
             eventService.createNewEvent(new CreateEventDTO(
