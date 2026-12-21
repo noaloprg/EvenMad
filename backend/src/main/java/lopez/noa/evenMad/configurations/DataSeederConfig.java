@@ -11,14 +11,13 @@ import lopez.noa.evenMad.repositories.EventRepository;
 import lopez.noa.evenMad.repositories.VenueRepository;
 import lopez.noa.evenMad.services.EventService;
 import lopez.noa.evenMad.services.VenueService;
+import lopez.noa.evenMad.utils.VenueCatalog;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.List;
 
 /**
@@ -151,8 +150,8 @@ public class DataSeederConfig {
     private static List<String> createVenues(VenueService service) throws Exception {
         Venue venue1 = service.createNewVenue(
                 new CreateVenueDTO(
-                        AppConstants.ESTADIO_BERNABEU,
-                        "Bernabeú",
+                        VenueCatalog.BERNABEU.getFullName(),
+                        VenueCatalog.BERNABEU.getAlias(),
                         83186,
                         List.of("Avenida de Concha Espina", "Paseo de la Castellana",
                                 "Calle de Rafael Salgado", "Calle del Profesor Waksman", "Calle del Padre Damián"),
@@ -163,8 +162,8 @@ public class DataSeederConfig {
 
         Venue venue2 = service.createNewVenue(
                 new CreateVenueDTO(
-                        AppConstants.ESTADIO_METROPOLITANO,
-                        "metropolitano",
+                        VenueCatalog.METROPOLITANO.getFullName(),
+                        VenueCatalog.METROPOLITANO.getAlias(),
                         70813,
                         List.of("Avenida de Arcentales", "Avenida de Luis Aragonés",
                                 "Avenida de Canillejas a Vicálvaro", "Calle de Estocolmo", "M-40"),
