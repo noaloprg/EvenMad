@@ -1,18 +1,20 @@
 package lopez.noa.evenMad.services;
 
 import lopez.noa.evenMad.clients.ApiFootballDataClient;
+import lopez.noa.evenMad.documents.Venue;
 import lopez.noa.evenMad.documents.subdocuments.MatchDetails;
 import lopez.noa.evenMad.dto.creation.CreateEventDTO;
 import lopez.noa.evenMad.utils.DataHelper;
+import lopez.noa.evenMad.utils.VenueCatalog;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.math.MathContext;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ApiFootballDataService {
@@ -23,6 +25,11 @@ public class ApiFootballDataService {
     private final VenueService venueService;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    //Map that contains the teamID and the alias of the venue / stadium
+    private final Map<Integer, String> TEAM_TO_VENUE_ALIAS = Map.of(
+            86, VenueCatalog.METROPOLITANO.getAlias()
+    );
 
     public ApiFootballDataService(ApiFootballDataClient apiClient, EventService eventService, VenueService venueService) {
         this.apiClient = apiClient;
@@ -39,7 +46,11 @@ public class ApiFootballDataService {
         // Result of API request (the body of HttpResponse)
         String jsonApiMatches = apiClient.getTeamMatches(teamID);
 
+        // venueId
+        String venueID = getVenueIdFromTeamId(teamID);
 
+        //Request json cleaning
+        cleanRequestJsonMatches(teamID, venueID, jsonApiMatches);
     }
 
     /**
@@ -128,4 +139,20 @@ public class ApiFootballDataService {
         return teamId == teamToMatch;
     }
 
+    /**
+     * Gets venueID from the teamID that referenciates the alias
+     *
+     * @param teamId
+     * @return id of venue
+     */
+    private String getVenueIdFromTeamId(int teamId) {
+        String alias = TEAM_TO_VENUE_ALIAS.get(teamId);
+
+        // TODO mirar tem de Optionals y de nulls
+        if (alias == null) return null;
+
+        Venue venue = venueService.getByAlias(alias);
+
+        return venue != null ? venue.getId() : null;
+    }
 }
