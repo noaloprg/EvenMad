@@ -1,5 +1,8 @@
 package lopez.noa.evenMad.utils;
 
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -13,6 +16,7 @@ public class DataHelper {
 
     /**
      * Cleans a string, ready to show
+     *
      * @param text original text
      * @return cleaned text
      */
@@ -27,5 +31,10 @@ public class DataHelper {
         if (matcher.matches())
             cleanString = cleanString.substring(0, 1).toUpperCase() + cleanString.substring(1);
         return cleanString;
+    }
+
+    //Transforms a String of UTC to Instant data type according to the offset of Spain
+    public static Instant fromStringToSpainInstant(String input) {
+        return OffsetDateTime.parse(input).atZoneSameInstant(ZoneId.of("Europe/Madrid")).toInstant();
     }
 }

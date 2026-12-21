@@ -1,7 +1,5 @@
 package lopez.noa.evenMad.documents;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import lopez.noa.evenMad.constants.AppConstants;
 import lopez.noa.evenMad.documents.subdocuments.Details;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
@@ -10,6 +8,7 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.index.TextIndexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Document(collection = "events")
@@ -29,11 +28,9 @@ public class Event {
     private String slug;
 
     @Indexed(direction = IndexDirection.DESCENDING)
-    @JsonFormat(pattern = AppConstants.DATE_TIME_JSON_PATTERN)
-    private LocalDateTime startTime;
+    private Instant startTime;
 
-    @JsonFormat(pattern = AppConstants.DATE_TIME_JSON_PATTERN)
-    private LocalDateTime endTime;
+    private Instant endTime;
 
     private String imageUrl;
 
@@ -51,7 +48,7 @@ public class Event {
     public Event() {
     }
 
-    public Event(String id, String title, LocalDateTime startTime, LocalDateTime endTime, String imageUrl, String venue, Details details, String slug) {
+    public Event(String id, String title, Instant startTime, Instant endTime, String imageUrl, String venue, Details details, String slug) {
         this.id = id;
         this.title = title;
         this.startTime = startTime;
@@ -78,19 +75,19 @@ public class Event {
         this.title = title;
     }
 
-    public LocalDateTime getStartTime() {
+    public Instant getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(LocalDateTime startTime) {
+    public void setStartTime(Instant startTime) {
         this.startTime = startTime;
     }
 
-    public LocalDateTime getEndTime() {
+    public Instant getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(LocalDateTime endTime) {
+    public void setEndTime(Instant endTime) {
         this.endTime = endTime;
     }
 

@@ -31,6 +31,7 @@ public class EventMapper {
         // look JavaDoc of general method
         event.setTitle(event.getDetails().getTitle());
         // Creates URL slug from the event title using the SlugHelper
+        // TODO el slug debe añadir otro endpoint porque puede haber varios partdos con los mismos equipos
         event.setSlug(SlugHelper.toSlug(event.getTitle()));
 
         return event;

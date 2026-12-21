@@ -11,12 +11,13 @@ import lopez.noa.evenMad.repositories.EventRepository;
 import lopez.noa.evenMad.repositories.VenueRepository;
 import lopez.noa.evenMad.services.EventService;
 import lopez.noa.evenMad.services.VenueService;
+import lopez.noa.evenMad.utils.VenueCatalog;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 /**
@@ -49,8 +50,8 @@ public class DataSeederConfig {
         // concerts
         serivce.createNewEvent(
                 new CreateEventDTO(
-                        LocalDateTime.of(2024, 05, 29, 20, 10),
-                        LocalDateTime.of(2024, 05, 29, 23, 45),
+                        Instant.parse("2024-05-29T20:10:00Z"),        // ya en UTC
+                        Instant.parse("2024-05-29T23:45:00Z"),        // ya en UTC
                         "imagenUrl",
                         idVenues.get(0),
                         new ConcertDetails(
@@ -63,8 +64,8 @@ public class DataSeederConfig {
 
         serivce.createNewEvent(
                 new CreateEventDTO(
-                        LocalDateTime.of(2024, 07, 21, 21, 30),
-                        LocalDateTime.of(2024, 07, 22, 00, 00),
+                        Instant.parse("2024-07-21T21:30:00Z"),        // ya en UTC
+                        Instant.parse("2024-07-22T00:15:00Z"),
                         "imagenUrl",
                         idVenues.get(0),
                         new ConcertDetails(
@@ -77,8 +78,8 @@ public class DataSeederConfig {
         // matches
         serivce.createNewEvent(
                 new CreateEventDTO(
-                        LocalDateTime.of(2024, 9, 17, 21, 00),
-                        LocalDateTime.of(2024, 9, 17, 22, 55),
+                        Instant.parse("2024-09-17T21:00:00Z"),        // ya en UTC
+                        Instant.parse("2024-09-17T22:55:00Z"),
                         "imagenUrl",
                         idVenues.get(0),
                         new MatchDetails(
@@ -92,8 +93,8 @@ public class DataSeederConfig {
 
         serivce.createNewEvent(
                 new CreateEventDTO(
-                        LocalDateTime.of(2024, 10, 26, 21, 30),
-                        LocalDateTime.of(2024, 10, 26, 23, 15),
+                        Instant.parse("2024-10-26T21:30:00Z"),        // ya en UTC
+                        Instant.parse("2024-10-26T23:15:00Z"),
                         "imagenUrl",
                         idVenues.get(0),
                         new MatchDetails(
@@ -110,8 +111,8 @@ public class DataSeederConfig {
         // concerts
         serivce.createNewEvent(
                 new CreateEventDTO(
-                        LocalDateTime.of(2025, 06, 21, 21, 10),
-                        LocalDateTime.of(2025, 06, 21, 23, 45),
+                        Instant.parse("2025-06-21T21:10:00Z"),        // ya en UTC
+                        Instant.parse("2025-06-21T23:45:00Z"),
                         "imagenUrl",
                         idVenues.get(1),
                         new ConcertDetails(
@@ -125,8 +126,8 @@ public class DataSeederConfig {
         // matches
         serivce.createNewEvent(
                 new CreateEventDTO(
-                        LocalDateTime.of(2026, 9, 29, 21, 00),
-                        LocalDateTime.of(2026, 9, 29, 22, 55),
+                        Instant.parse("2026-09-29T21:00:00Z"),        // ya en UTC
+                        Instant.parse("2026-09-29T22:55:00Z"),
                         "imagenUrl",
                         idVenues.get(1),
                         new MatchDetails(
@@ -141,14 +142,16 @@ public class DataSeederConfig {
     // VENUES SEEDER CREATION
 
     /**
+     * Creates the seeder venues
      *
      * @param service
      * @return list of ID venues to referenciate later the events with the venue
      */
-    private static List<String> createVenues(VenueService service) throws Exception{
+    private static List<String> createVenues(VenueService service) throws Exception {
         Venue venue1 = service.createNewVenue(
                 new CreateVenueDTO(
-                        AppConstants.ESTADIO_BERNABEU,
+                        VenueCatalog.BERNABEU.getFullName(),
+                        VenueCatalog.BERNABEU.getAlias(),
                         83186,
                         List.of("Avenida de Concha Espina", "Paseo de la Castellana",
                                 "Calle de Rafael Salgado", "Calle del Profesor Waksman", "Calle del Padre Damián"),
@@ -159,7 +162,8 @@ public class DataSeederConfig {
 
         Venue venue2 = service.createNewVenue(
                 new CreateVenueDTO(
-                        AppConstants.ESTADIO_METROPOLITANO,
+                        VenueCatalog.METROPOLITANO.getFullName(),
+                        VenueCatalog.METROPOLITANO.getAlias(),
                         70813,
                         List.of("Avenida de Arcentales", "Avenida de Luis Aragonés",
                                 "Avenida de Canillejas a Vicálvaro", "Calle de Estocolmo", "M-40"),
