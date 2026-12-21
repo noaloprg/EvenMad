@@ -44,4 +44,11 @@ public class VenueService {
         // its managed when it very important (Scrappers)
         return repository.findByNameIgnoreCase(name.trim());
     }
+
+    // looks for a venue through his alias
+    public Venue getByAlias(String alias) {
+        // it doesn't manage exceptions because we want to reuse in the future for bar searchers, etc...
+        // its managed when it very important (Scrappers)
+        return repository.findByAliasIgnoreCase(alias.trim());
+    }
 }
